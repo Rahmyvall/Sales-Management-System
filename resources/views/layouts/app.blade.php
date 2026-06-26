@@ -24,11 +24,11 @@
                         <a href="{{ route('dashboard') }}" class="logo logo-light">
                             <span class="logo-sm">
                                 <img src="{{ asset('backend/assets/images/logo3.png') }}" alt="logo-sm-light"
-                                    height="60">
+                                    height="75">
                             </span>
                             <span class="logo-lg">
                                 <img src="{{ asset('backend/assets/images/logo3.png') }}" alt="logo-light"
-                                    height="40">
+                                    height="75">
                             </span>
                         </a>
                     </div>
@@ -470,7 +470,6 @@
 
     <!-- App -->
     <script src="{{ asset('backend/assets/js/app.js') }}"></script>
-    <script src="{{ asset('assets/js/black-white-theme.js') }}"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

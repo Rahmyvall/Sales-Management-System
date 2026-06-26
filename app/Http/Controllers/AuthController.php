@@ -14,7 +14,6 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
-        // jika sudah login → langsung dashboard
         if (session()->get('isLogin') === true) {
             return redirect()->route('dashboard');
         }
@@ -36,7 +35,7 @@ class AuthController extends Controller
             ->where('username', $request->username)
             ->first();
 
-        // user tidak ada
+        // user tidak ditemukan
         if (!$user) {
             return back()
                 ->withInput()
@@ -60,12 +59,11 @@ class AuthController extends Controller
         // regenerate session (security)
         $request->session()->regenerate();
 
-        // set session login
+        // set session login (SUDAH DIHAPUS operator_id)
         session([
             'isLogin' => true,
             'loginUserId' => $user->id,
             'loginRoleId' => $user->role_id,
-            'loginOperatorId' => $user->operator_id,
             'loginName' => $user->name,
             'loginUsername' => $user->username,
         ]);
@@ -78,12 +76,12 @@ class AuthController extends Controller
      * Logout
      */
     public function logout(Request $request)
-{
-    Session::flush();
+    {
+        Session::flush();
 
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-    return redirect()->route('login.form'); // ✔ INI WAJIB
-}
+        return redirect()->route('login.form');
+    }
 }

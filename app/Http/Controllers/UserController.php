@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Role;
-use App\Models\Operator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -13,8 +12,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        // ✅ PAGINATION (INI YANG BENAR)
-        $users = User::with(['role', 'operator'])
+        $users = User::with('role')
             ->latest()
             ->paginate(10);
 
@@ -29,9 +27,6 @@ class UserController extends Controller
         return view('admin.users.create', [
             'title' => 'Tambah User',
             'roles' => Role::orderBy('role_name', 'asc')->get(),
-            'operators' => Operator::where('status', 'aktif')
-                ->orderBy('operator_name', 'asc')
-                ->get(),
         ]);
     }
 
@@ -39,7 +34,6 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'role_id' => ['required', 'exists:roles,id'],
-            'operator_id' => ['nullable', 'exists:operators,id'],
             'name' => ['required', 'string', 'max:100'],
             'username' => ['required', 'string', 'max:50', 'unique:users,username'],
             'email' => ['nullable', 'email', 'max:100'],
@@ -52,7 +46,7 @@ class UserController extends Controller
         User::create($validated);
 
         return redirect()
-            ->route('users.index')
+            ->route('admin.users.index')
             ->with('success', 'User berhasil ditambahkan.');
     }
 
@@ -64,9 +58,6 @@ class UserController extends Controller
             'title' => 'Edit User',
             'user' => $user,
             'roles' => Role::orderBy('role_name', 'asc')->get(),
-            'operators' => Operator::where('status', 'aktif')
-                ->orderBy('operator_name', 'asc')
-                ->get(),
         ]);
     }
 
@@ -76,7 +67,6 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'role_id' => ['required', 'exists:roles,id'],
-            'operator_id' => ['nullable', 'exists:operators,id'],
             'name' => ['required', 'string', 'max:100'],
             'username' => [
                 'required',
@@ -98,18 +88,17 @@ class UserController extends Controller
         $user->update($validated);
 
         return redirect()
-            ->route('users.index')
+            ->route('admin.users.index')
             ->with('success', 'User berhasil diperbarui.');
     }
 
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-
         $user->delete();
 
         return redirect()
-            ->route('users.index')
+            ->route('admin.users.index')
             ->with('success', 'User berhasil dihapus.');
     }
 }

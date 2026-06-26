@@ -13,7 +13,9 @@ class UserApiController extends Controller
     // GET ALL USER
     public function index()
     {
-        $users = User::with(['role', 'operator'])->latest()->get();
+        $users = User::with('role')
+            ->latest()
+            ->get();
 
         return response()->json([
             'status' => true,
@@ -25,7 +27,7 @@ class UserApiController extends Controller
     // GET DETAIL USER
     public function show($id)
     {
-        $user = User::with(['role', 'operator'])->find($id);
+        $user = User::with('role')->find($id);
 
         if (!$user) {
             return response()->json([
@@ -40,12 +42,11 @@ class UserApiController extends Controller
         ]);
     }
 
-    // CREATE USER (SESUAI DATABASE KAMU)
+    // CREATE USER
     public function store(Request $request)
     {
         $request->validate([
             'role_id' => 'required|exists:roles,id',
-            'operator_id' => 'nullable|exists:operators,id',
             'name' => 'required|string|max:100',
             'username' => 'required|string|max:50|unique:users,username',
             'email' => 'nullable|email|max:100',
@@ -55,7 +56,6 @@ class UserApiController extends Controller
 
         $user = User::create([
             'role_id' => $request->role_id,
-            'operator_id' => $request->operator_id,
             'name' => $request->name,
             'username' => $request->username,
             'email' => $request->email,
@@ -84,13 +84,12 @@ class UserApiController extends Controller
 
         $request->validate([
             'role_id' => 'required|exists:roles,id',
-            'operator_id' => 'nullable|exists:operators,id',
             'name' => 'required|string|max:100',
             'username' => [
                 'required',
                 'string',
                 'max:50',
-                Rule::unique('users')->ignore($id),
+                Rule::unique('users', 'username')->ignore($id),
             ],
             'email' => 'nullable|email|max:100',
             'password' => 'nullable|min:6',
@@ -99,14 +98,13 @@ class UserApiController extends Controller
 
         $data = [
             'role_id' => $request->role_id,
-            'operator_id' => $request->operator_id,
             'name' => $request->name,
             'username' => $request->username,
             'email' => $request->email,
             'status' => $request->status,
         ];
 
-        if ($request->password) {
+        if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
         }
 

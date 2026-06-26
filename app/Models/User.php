@@ -2,20 +2,21 @@
 
 namespace App\Models;
 
+use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Role;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * Mass assignable fields
      */
     protected $fillable = [
         'role_id',
-        'operator_id',
         'name',
         'username',
         'email',
@@ -24,7 +25,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Hidden fields saat response API / JSON
+     * Hidden fields
      */
     protected $hidden = [
         'password',
@@ -34,28 +35,16 @@ class User extends Authenticatable
     /**
      * Cast attributes
      */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+    protected $casts = [
+        'password' => 'hashed',
+    ];
 
     /**
      * Relasi ke Role
      */
     public function role()
     {
-        return $this->belongsTo(Role::class);
-    }
-
-    /**
-     * Relasi ke Operator
-     */
-    public function operator()
-    {
-        return $this->belongsTo(Operator::class);
+        return $this->belongsTo(Role::class, 'role_id');
     }
 
     /**

@@ -15,8 +15,6 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('role_id')->constrained('roles')->cascadeOnDelete();
-            $table->foreignId('operator_id')->nullable()->constrained('operators')->nullOnDelete();
-
             $table->string('name', 100);
             $table->string('username', 50)->unique();
             $table->string('email', 100)->nullable();

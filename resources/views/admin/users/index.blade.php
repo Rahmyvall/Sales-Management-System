@@ -10,7 +10,7 @@
                 <small class="text-muted">Manajemen akun pengguna sistem</small>
             </div>
 
-            <a href="{{ route('users.create') }}" class="btn btn-primary shadow-sm">
+            <a href="{{ route('admin.users.create') }}" class="btn btn-primary shadow-sm">
                 <i class="fa fa-plus me-1"></i> Tambah User
             </a>
         </div>
@@ -27,8 +27,8 @@
                                 <th>No</th>
                                 <th>Pengguna</th>
                                 <th>Username</th>
+                                <th>Email</th>
                                 <th>Role</th>
-                                <th>Operator</th>
                                 <th>Status</th>
                                 <th class="text-center">Aksi</th>
                             </tr>
@@ -38,7 +38,7 @@
                             @foreach ($users as $i => $user)
                                 <tr>
 
-                                    {{-- ✅ FIX NOMOR PAGINATION --}}
+                                    <!-- NO -->
                                     <td class="fw-semibold">
                                         {{ $users->firstItem() + $i }}
                                     </td>
@@ -47,29 +47,29 @@
                                     <td>
                                         <div class="d-flex flex-column">
                                             <span class="fw-bold">{{ $user->name }}</span>
-                                            <small class="text-muted">
-                                                <i class="fa fa-envelope me-1"></i>
-                                                {{ $user->email ?? '-' }}
-                                            </small>
                                         </div>
                                     </td>
 
+                                    <!-- USERNAME -->
                                     <td>
                                         <span class="badge bg-secondary">
                                             {{ $user->username }}
                                         </span>
                                     </td>
 
+                                    <!-- EMAIL -->
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ $user->email ?? '-' }}
+                                        </small>
+                                    </td>
+
+                                    <!-- ROLE -->
                                     <td>
                                         <span class="badge bg-info text-dark px-3 py-2">
                                             <i class="fa fa-user-shield me-1"></i>
-                                            {{ $user->role->role_name ?? '-' }}
+                                            {{ $user->role->name ?? '-' }}
                                         </span>
-                                    </td>
-
-                                    <td>
-                                        <i class="fa fa-building text-muted me-1"></i>
-                                        {{ $user->operator->operator_name ?? '-' }}
                                     </td>
 
                                     <!-- STATUS -->
@@ -88,12 +88,12 @@
                                     <!-- ACTION -->
                                     <td class="text-center">
 
-                                        <a href="{{ route('users.edit', $user->id) }}"
+                                        <a href="{{ route('admin.users.edit', $user->id) }}"
                                             class="btn btn-sm btn-warning text-white me-1">
                                             <i class="fa fa-pen"></i>
                                         </a>
 
-                                        <form action="{{ route('users.destroy', $user->id) }}" method="POST"
+                                        <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST"
                                             class="d-inline" onsubmit="return confirm('Yakin hapus user ini?')">
 
                                             @csrf
@@ -114,7 +114,7 @@
                     </table>
                 </div>
 
-                <!-- ✅ PAGINATION -->
+                <!-- PAGINATION -->
                 <div class="d-flex justify-content-between align-items-center mt-3">
 
                     <small class="text-muted">

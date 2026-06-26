@@ -4,41 +4,27 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Role extends Model
 {
     use HasFactory;
 
-    /**
-     * Nama tabel (opsional kalau tidak pakai plural default)
-     */
     protected $table = 'roles';
 
-    /**
-     * Karena tidak ada updated_at di migration
-     */
-    public $timestamps = true;
-
-    /**
-     * Fillable field sesuai database
-     */
     protected $fillable = [
         'role_name',
         'description',
     ];
 
-    /**
-     * Cast created_at jadi datetime
-     */
-    protected $casts = [
-        'created_at' => 'datetime',
-    ];
-
-    /**
-     * Relasi: 1 role punya banyak user
-     */
-    public function users()
+    public function users(): HasMany
     {
         return $this->hasMany(User::class, 'role_id');
+    }
+
+    // 🔥 BIAR BISA DIPAKAI $role->name TANPA ERROR
+    public function getNameAttribute()
+    {
+        return $this->role_name;
     }
 }

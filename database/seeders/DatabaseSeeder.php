@@ -5,32 +5,33 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // jalankan master data dulu
         $this->call([
             RoleSeeder::class,
-            OperatorSeeder::class,
         ]);
 
-        // pastikan user admin selalu bersih (anti duplicate)
-        User::updateOrCreate(
-            [
-                'username' => 'admin'
-            ],
-            [
-                'role_id' => 1,
-                'operator_id' => 1,
+        // ambil role admin
+        $role = DB::table('roles')
+            ->where('role_name', 'Admin')
+            ->first();
 
+        if (!$role) {
+            throw new \Exception('Role Admin tidak ditemukan di tabel roles');
+        }
+
+        // buat / update user admin
+        User::updateOrCreate(
+            ['username' => 'admin'],
+            [
+                'role_id' => $role->id,
                 'name' => 'Admin System',
                 'email' => 'admin@gmail.com',
-
-                // FIX PENTING: password harus hash
                 'password' => Hash::make('admin123'),
-
                 'status' => 'aktif',
             ]
         );

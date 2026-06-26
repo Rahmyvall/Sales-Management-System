@@ -16,8 +16,8 @@ class RoleSeeder extends Seeder
                 'created_at' => now(),
             ],
             [
-                'role_name' => 'Operator',
-                'description' => 'Limited access',
+                'role_name' => 'User',
+                'description' => 'Standard user access',
                 'created_at' => now(),
             ],
         ]);
